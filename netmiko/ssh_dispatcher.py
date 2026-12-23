@@ -106,7 +106,7 @@ from netmiko.fiberstore import (
     FiberstoreNetworkOSSSH,
 )
 from netmiko.flexvnf import FlexvnfSSH
-from netmiko.fortinet import FortinetSSH
+from netmiko.fortinet import FortinetSSH, FortinetSSHIBMCLOUD
 from netmiko.fujitsu import FujitsuSirSSH
 from netmiko.furukawa import (
     FurukawaFitelnetSSH,
@@ -301,6 +301,7 @@ CLASS_MAPPER_BASE = {
     "fiberstore_networkos": FiberstoreNetworkOSSSH,
     "flexvnf": FlexvnfSSH,
     "fortinet": FortinetSSH,
+    "fortinet_ibmcloud": FortinetSSHIBMCLOUD,
     "fsas_sir": FujitsuSirSSH,
     "fujitsu_sir": FujitsuSirSSH,
     "furukawa_fitelnet": FurukawaFitelnetSSH,
