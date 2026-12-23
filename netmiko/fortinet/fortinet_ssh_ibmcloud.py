@@ -171,6 +171,8 @@ Alternatively you can try configuring 'configure system console -> set output st
             if result_mode in ["more", "standard"]:
                 return result_mode
 
+        raise ValueError("Unable to determine the output mode on the Fortinet device.")
+
     def _get_output_mode(self) -> str:
         """Save the state of the output mode so it can be reset at the end of the session."""
 

@@ -66,3 +66,13 @@ def test_explicit_kex_setting_retained(kex):
         auto_connect=False,
     )
     assert conn.disabled_algorithms == {"kex": kex, "ciphers": ["aes128-cbc"]}
+
+
+def test_ibmcloud_unknown_v7_console_mode(monkeypatch):
+    conn = FortinetSSHIBMCLOUD.__new__(FortinetSSHIBMCLOUD)
+    conn._vdoms = False
+    monkeypatch.setattr(
+        conn, "_send_command_str", lambda *args, **kwargs: "Permission denied"
+    )
+    with pytest.raises(ValueError, match="Unable to determine the output mode"):
+        conn._get_output_mode_v7()
