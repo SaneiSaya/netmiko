@@ -17,14 +17,15 @@ class FortinetSSH(NoConfig, NoEnable, CiscoSSHConnection):
     }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        disabled_algorithms = kwargs.get("disabled_algorithms")
-        # Set this as long as no "kex" settings being passed via disabled_algorithms
-        if disabled_algorithms is None or not disabled_algorithms.get("kex"):
+        # Preserve caller-supplied restrictions; never change Paramiko's
+        # process-wide algorithm preferences or mutate the caller's dictionary.
+        disabled_algorithms = dict(kwargs.get("disabled_algorithms") or {})
+        if "kex" not in disabled_algorithms:
             paramiko_transport = getattr(paramiko, "Transport")
-            paramiko_cur_kex = set(paramiko_transport._preferred_kex)
-            # Disable any kex not in allowed fortinet set
-            disabled_kex = list(paramiko_cur_kex - self.preferred_kex)
-            kwargs["disabled_algorithms"] = {"kex": disabled_kex}
+            disabled_algorithms["kex"] = sorted(
+                set(paramiko_transport._preferred_kex) - self.preferred_kex
+            )
+        kwargs["disabled_algorithms"] = disabled_algorithms
 
         super().__init__(*args, **kwargs)
 
