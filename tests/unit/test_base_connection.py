@@ -507,7 +507,7 @@ def test_fortinet_kex_values():
     paramiko_default_kex = set(paramiko_transport._preferred_kex)
 
     allowed_fortinet_kex = set(connection.preferred_kex)
-    disabled_kex = list(paramiko_default_kex - allowed_fortinet_kex)
+    disabled_kex = sorted(paramiko_default_kex - allowed_fortinet_kex)
     allowed_kex = paramiko_default_kex & allowed_fortinet_kex
 
     # Ensure disabled_kex matches expectations
@@ -534,7 +534,7 @@ def test_disable_sha2_fix():
     # Verify fortinet kex fix and disable_sha2_fix work properly together
     paramiko_default_kex = set(paramiko_transport._preferred_kex)
     allowed_fortinet_kex = set(connection.preferred_kex)
-    disabled_kex = list(paramiko_default_kex - allowed_fortinet_kex)
+    disabled_kex = sorted(paramiko_default_kex - allowed_fortinet_kex)
     allowed_kex = paramiko_default_kex & allowed_fortinet_kex
 
     # Ensure disabled_kex matches expectations

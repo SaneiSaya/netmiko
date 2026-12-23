@@ -84,7 +84,7 @@ from netmiko.f5 import F5TmshSSH
 from netmiko.f5 import F5LinuxSSH
 from netmiko.fiberstore import FiberstoreFsosSSH
 from netmiko.flexvnf import FlexvnfSSH
-from netmiko.fortinet import FortinetSSH
+from netmiko.fortinet import FortinetSSH, FortinetSSHIBMCLOUD
 from netmiko.garderos import GarderosGrsSSH
 from netmiko.genexis import GenexisSOLT33Telnet
 from netmiko.hillstone import HillstoneStoneosSSH
@@ -237,6 +237,7 @@ CLASS_MAPPER_BASE = {
     "fiberstore_fsos": FiberstoreFsosSSH,
     "flexvnf": FlexvnfSSH,
     "fortinet": FortinetSSH,
+    "fortinet_ibmcloud": FortinetSSHIBMCLOUD,
     "garderos_grs": GarderosGrsSSH,
     "generic": GenericSSH,
     "generic_termserver": TerminalServerSSH,

@@ -1,24 +1,11 @@
-import paramiko
 import re
 from typing import Optional
 
-from netmiko.no_config import NoConfig
-from netmiko.no_enable import NoEnable
-from netmiko.cisco_base_connection import CiscoSSHConnection
+from netmiko.fortinet.fortinet_ssh import FortinetSSH as _FortinetSSH
 
 
-class FortinetSSH(NoConfig, NoEnable, CiscoSSHConnection):
-    prompt_pattern = r"[#$]"
-
-    def _modify_connection_params(self) -> None:
-        """Modify connection parameters prior to SSH connection."""
-        paramiko_transport = getattr(paramiko, "Transport")
-        paramiko_transport._preferred_kex = (
-            "diffie-hellman-group14-sha1",
-            "diffie-hellman-group-exchange-sha1",
-            "diffie-hellman-group-exchange-sha256",
-            "diffie-hellman-group1-sha1",
-        )
+class FortinetSSHIBMCLOUD(_FortinetSSH):
+    """Fortinet variant retained for restricted IBM Cloud CLI access."""
 
     def _try_session_preparation(self, force_data: bool = False) -> None:
         super()._try_session_preparation(force_data=force_data)
@@ -184,6 +171,8 @@ Alternatively you can try configuring 'configure system console -> set output st
             if result_mode in ["more", "standard"]:
                 return result_mode
 
+        raise ValueError("Unable to determine the output mode on the Fortinet device.")
+
     def _get_output_mode(self) -> str:
         """Save the state of the output mode so it can be reset at the end of the session."""
 
@@ -216,5 +205,7 @@ Alternatively you can try configuring 'configure system console -> set output st
     ) -> str:
         """Not Implemented"""
         raise NotImplementedError
-        
-        
+
+
+# Preserve direct imports used before the device type was registered.
+FortinetSSH = FortinetSSHIBMCLOUD

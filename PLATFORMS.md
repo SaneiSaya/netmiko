@@ -98,6 +98,7 @@
 - F5 TMSH
 - F5 Linux
 - Fortinet
+- Fortinet IBM Cloud fork driver (`fortinet_ibmcloud`; offline regression coverage only)
 - Garderos GRS
 - Genexis Saturn SOLT33 (telnet only)
 - MRV Communications OptiSwitch
