@@ -245,6 +245,7 @@
 - fiberstore_networkos
 - flexvnf
 - fortinet
+- fortinet_ibmcloud (fork-specific; restricted-account compatibility)
 - fujitsu_sir
 - furukawa_fitelnet
 - garderos_grs
